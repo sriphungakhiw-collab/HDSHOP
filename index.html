@@ -3,146 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HDSHOP — ยืนยันสิทธิ์เข้าใช้งาน</title>
+  <title>HDSHOP — แผงควบคุม</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #0b0c10;
-      color: #ffffff;
+      background: #0B0B0E;
+      color: #FFFFFF;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Header & Language Switcher */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .brand-logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #FFFFFF;
+    }
+    .lang-btn {
+      background: #18181C;
+      border: 1px solid #27272A;
+      color: #A1A1AA;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lang-btn.active {
+      color: #FFFFFF;
+      border-color: #6366F1;
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    /* Status Bar */
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 14px 20px;
+      background: #141419;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .status-item {
+      background: #1C1C22;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .status-label {
+      font-size: 10px;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .status-value {
+      font-size: 12px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+    .status-value.online { color: #10B981; }
+
+    /* Content Sections */
+    .content-section { display: none; padding: 20px; }
+    .content-section.active { display: block; }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 30px 0;
+    }
+    .hero-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #27272A, #090A0F);
+      border: 2px solid #3F3F46;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #14161c;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .brand {
+      margin: 0 auto 16px;
       font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #6366f1;
-      margin-bottom: 8px;
+      font-weight: 900;
+      color: #6366F1;
+      letter-spacing: -1px;
     }
-    p {
-      color: #94a3b8;
-      font-size: 14px;
-    }
-    .form-group {
+    .client-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #10B981;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4px 10px;
+      border-radius: 20px;
       margin-bottom: 16px;
     }
-    label {
+    .client-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .info-box {
+      background: #141419;
+      border: 1px solid #27272A;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .info-box span:first-child {
       display: block;
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 6px;
+      font-size: 10px;
+      color: #64748B;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
-    input {
+    .info-box span:last-child {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Action Button */
+    .hero-btn {
+      margin-top: 20px;
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #27272a;
-      background: #090a0f;
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    input:focus {
-      border-color: #6366f1;
-    }
-    button {
-      width: 100%;
-      padding: 12px;
-      border-radius: 8px;
+      padding: 16px;
+      background: #FFFFFF;
+      color: #000000;
       border: none;
-      background: #6366f1;
-      color: #fff;
-      font-weight: 600;
-      font-size: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       transition: background 0.2s;
     }
-    button:hover {
-      background: #4f46e5;
+    .hero-btn:hover { background: #E4E4E7; }
+    .hero-note {
+      font-size: 12px;
+      color: #71717A;
+      margin-top: 10px;
     }
-    .message {
-      margin-top: 16px;
-      font-size: 13px;
-      text-align: center;
-      min-height: 18px;
+
+    /* Cards & Toggles */
+    .card {
+      background: #141419;
+      border: 1px solid #27272A;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
     }
-    .error { color: #ef4444; }
-    .success { color: #10b981; }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 11px;
+      color: #71717A;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #27272A;
+      transition: .3s;
+      border-radius: 26px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background-color: white; transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider { background-color: #6366F1; }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Bottom Nav */
+    .nav-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 65px;
+      background: #0B0B0E;
+      border-top: 1px solid #27272A;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+    }
+    .nav-btn {
+      border: none;
+      background: none;
+      color: #71717A;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-btn.active {
+      color: #FFFFFF;
+    }
+    .nav-icon {
+      font-size: 18px;
+    }
+    .danger-btn {
+      width: 100%;
+      padding: 12px;
+      background: #EF4444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <header>
-      <div class="brand">HDSHOP</div>
-      <p>กรุณายืนยันคีย์เพื่อเข้าสู่ระบบ</p>
-    </header>
 
-    <div class="form-group">
-      <label for="keyInput">License Key</label>
-      <input id="keyInput" type="text" placeholder="ระบุคีย์ของคุณ..." autocomplete="off">
+  <!-- Header -->
+  <header>
+    <div class="brand-logo">HDSHOP</div>
+    <div style="display: flex; gap: 6px;">
+      <button class="lang-btn active" onclick="setLang('th')">TH</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="status-item">
+      <div class="status-label">Proxy</div>
+      <div class="status-value online">ONLINE</div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">Node</div>
+      <div class="status-value">AUTO</div>
+    </div>
+    <div class="status-item">
+      <div class="status-label">Lock</div>
+      <div class="status-value">1.0.0</div>
+    </div>
+  </div>
+
+  <!-- Tab 1: Home (หน้าแรก) -->
+  <div id="tab-home" class="content-section active">
+    <div class="hero">
+      <div class="hero-circle">HD</div>
+      <div class="client-status">ACTIVE</div>
+      <div class="info-grid">
+        <div class="info-box">
+          <span>HARDWARE ID</span>
+          <span>82C6B1995F477523</span>
+        </div>
+        <div class="info-box">
+          <span>DEVICE</span>
+          <span>ANDROID</span>
+        </div>
+      </div>
+      <button class="hero-btn" onclick="openHapp()">
+        <span>↗ เพิ่มไปยัง HAPP</span>
+      </button>
+      <div class="hero-note" id="heroNote">รองรับ Free Fire ธรรมดา & FF MAX (Auto-Detect)</div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Features (ฟีเจอร์) -->
+  <div id="tab-features" class="content-section">
+    <h3 style="margin-bottom: 16px; font-size: 15px;">ระบบปรับแต่งฟีเจอร์</h3>
+
+    <div class="card">
+      <div class="card-row">
+        <div>
+          <div class="card-title">ล็อคเป้าหมาย (AimPoint)</div>
+          <div class="card-desc">ล็อคตำแหน่งหัวหรือตัวละครอัตโนมัติ</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
     </div>
 
-    <button id="verifyBtn" type="button">ตรวจสอบสิทธิ์</button>
-    <div id="msg" class="message"></div>
+    <div class="card">
+      <div class="card-row">
+        <div>
+          <div class="card-title">ตรวจจับศัตรู (ESP Marker)</div>
+          <div class="card-desc">แสดงตำแหน่งศัตรูผ่านไอคอน</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-row">
+        <div>
+          <div class="card-title">โหมดสโคปล็อค (Scope Lock)</div>
+          <div class="card-desc">ล็อคเป้าทันทีเมื่อเปิดสโคป</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Manage (จัดการ) -->
+  <div id="tab-manage" class="content-section">
+    <h3 style="margin-bottom: 16px; font-size: 15px;">ตั้งค่าบัญชีและระบบ</h3>
+    <div class="card">
+      <div style="font-size: 13px; color: #71717A; margin-bottom: 8px;">สถานะการใช้งาน</div>
+      <div style="font-size: 16px; font-weight: 700; color: #FFFFFF;">VIP สมาชิกถาวร</div>
+      <div style="margin-top: 16px;">
+        <button class="danger-btn" onclick="logout()">ออกจากระบบ (Sign Out)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="switchTab(this, 'home')">
+      <span class="nav-icon">👤</span>
+      <span class="nav-text" data-th="หน้าแรก" data-en="Home">หน้าแรก</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab(this, 'features')">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-text" data-th="ฟีเจอร์" data-en="Features">ฟีเจอร์</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab(this, 'manage')">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-text" data-th="จัดการ" data-en="Manage">จัดการ</span>
+    </button>
   </div>
 
   <script>
-    // รายชื่อคีย์ที่อนุญาตและปลายทาง
-    const ALLOWED_KEYS = {
-      'MD-VIP-2026': 'https://example.com',
-      'HD-GOLD-777': 'https://example.com/dashboard'
-    };
+    // ระบบสลับแท็บ
+    function switchTab(btn, tabName) {
+      document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 
-    const keyInput = document.getElementById('keyInput');
-    const verifyBtn = document.getElementById('verifyBtn');
-    const msg = document.getElementById('msg');
-
-    function executeVerify() {
-      const key = keyInput.value.trim().toUpperCase();
-      const targetUrl = ALLOWED_KEYS[key];
-
-      if (!targetUrl) {
-        msg.className = 'message error';
-        msg.textContent = 'คีย์ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
-        return;
-      }
-
-      msg.className = 'message success';
-      msg.textContent = 'ยืนยันสำเร็จ กำลังเข้าสู่ระบบ...';
-      
-      // บันทึกสถานะว่าผ่านการยืนยันแล้ว
-      sessionStorage.setItem('hdshop_verified', 'true');
-
-      setTimeout(() => {
-        window.location.href = targetUrl;
-      }, 800);
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
     }
 
-    verifyBtn.addEventListener('click', executeVerify);
-    keyInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') executeVerify();
-    });
+    // ระบบสลับภาษา
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      document.querySelectorAll('.nav-text').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+
+      const note = document.getElementById('heroNote');
+      if (lang === 'en') {
+        note.textContent = 'Supports Free Fire Regular & FF MAX (Auto-Detect)';
+      } else {
+        note.textContent = 'รองรับ Free Fire ธรรมดา & FF MAX (Auto-Detect)';
+      }
+    }
+
+    // ระบบปุ่มเชื่อมต่อ
+    function openHapp() {
+      alert('ระบบเชื่อมต่อ HAPP กำลังเปิดตัวช่วยเชื่อมต่อกับเกมของคุณ...');
+    }
+
+    function logout() {
+      alert('คุณได้ออกจากระบบแล้ว');
+      window.location.reload();
+    }
   </script>
 </body>
 </html>
-
