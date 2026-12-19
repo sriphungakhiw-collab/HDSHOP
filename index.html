@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD SHOP — ยืนยันคีย์</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070709;
+      color: #f4f4f5;
+      font-family: sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #121216;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    p { font-size: 13px; color: #9ca3af; margin-bottom: 16px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #09090b;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #fff;
+      color: #09090b;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 18px;
+    }
+    .ok { color: #86efac; }
+    .err { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>MD SHOP — ยืนยันคีย์</h1>
+    <p>กรอกคีย์เพื่อเข้าใช้งานหน้าเว็บไซต์</p>
+
+    <input id="keyInput" type="text" placeholder="กรอกคีย์ เช่น MD-VIP-2026" autocomplete="off" />
+    <button id="verifyBtn" type="button">ยืนยันและไปหน้าเว็บ</button>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <script>
+    // รายชื่อคีย์และปลายทางที่อนุญาต (ตัวอย่างฝั่งไคลเอนต์)
+    const ALLOWED_KEYS = {
+      'MD-VIP-2026': 'https://example.com',
+      'MD-DEMO-01': 'https://example.com/dashboard'
+    };
+
+    const params = new URLSearchParams(location.search);
+    const keyInput = document.getElementById('keyInput');
+    const msg = document.getElementById('msg');
+
+    function isSafeUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    }
+
+    function verifyAndGo() {
+      const key = keyInput.value.trim().toUpperCase();
+      const target = ALLOWED_KEYS[key];
+
+      if (!target) {
+        msg.className = 'msg err';
+        msg.textContent = 'คีย์ไม่ถูกต้องหรือหมดอายุ';
+        return;
+      }
+
+      sessionStorage.setItem('md_verified_key', key);
+      msg.className = 'msg ok';
+      msg.textContent = 'ยืนยันสำเร็จ กำลังพาไปหน้าเว็บ...';
+
+      const requestedNext = params.get('next');
+      const dest = (requestedNext && isSafeUrl(requestedNext)) ? requestedNext : target;
+
+      setTimeout(() => {
+        location.href = dest;
+      }, 600);
+    }
+
+    document.getElementById('verifyBtn').addEventListener('click', verifyAndGo);
+    keyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyAndGo();
+    });
+
+    // รองรับลิงก์แบบ ?key=MD-VIP-2026
+    if (params.get('key')) {
+      keyInput.value = params.get('key');
+      verifyAndGo();
+    }
+  </script>
+</body>
+</html>
