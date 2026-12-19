@@ -1,337 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HDSHOP — ยืนยันสิทธิ์เข้าใช้งาน</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0B0B0E;
-      color: #FFFFFF;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    /* Gate Screen */
-    .gate-screen {
-      width: 100%;
-      max-width: 400px;
-      display: block;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #141419;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-    header { text-align: center; margin-bottom: 24px; }
-    .brand { font-size: 24px; font-weight: 800; letter-spacing: 1px; color: #6366F1; margin-bottom: 8px; }
-    p { color: #9a43b8; font-size: 14px; }
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-size: 12px; color: #64748B; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
-    input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #27272A; background: #090A0F; color: #ffffff; font-size: 15px; outline: none; transition: border-color 0.2s; }
-    input:focus { border-color: #6366F1; }
-    button { width: 100%; padding: 12px; border-radius: 8px; border: none; background: #6366F1; color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
-    button:hover { background: #4f46e5; }
-    .message { margin-top: 16px; font-size: 11px; text-align: center; min-height: 18px; }
-    .error { color: #ef4444; }
-    .success { color: #10b981; }
-
-    /* Main App Container */
-    .app-screen { display: none; width: 100%; padding-bottom: 80px; }
-    .app-screen.active { display: block; }
-
-    /* Header & Language Switcher */
-    header.app-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .brand-logo { font-size: 18px; font-weight: 900; letter-spacing: 1.5px; color: #FFFFFF; }
-    .lang-btn { background: #18181C; border: 1px solid #27272A; color: #A1A1AA; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-    .lang-btn.active { color: #FFFFFF; border-color: #6366F1; background: rgba(99, 102, 241, 0.1); }
-
-    /* Status Bar */
-    .status-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 20px; background: #141419; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-    .status-item { background: #1C1C22; padding: 10px; border-radius: 8px; text-align: center; }
-    .status-label { font-size: 10px; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .status-value { font-size: 12px; font-weight: 700; color: #CBD5E1; }
-    .status-value.online { color: #10B981; }
-
-    /* Content Sections */
-    .content-section { display: none; padding: 20px; }
-    .content-section.active { display: block; }
-
-    /* Hero Section */
-    .hero { text-align: center; padding: 30px 0; }
-    .hero-circle { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #27272A, #090A0F); border: 2.5px solid #6366F1; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 28px; font-weight: 900; color: #6366F1; }
-    .client-status { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #10B981; background: rgba(16, 185, 129, 0.1); padding: 4px 10px; border-radius: 20px; margin-bottom: 16px; }
-    .client-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 8px #10B981; }
-    .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .info-box { background: #141419; border: 1px solid #27272A; padding: 10px; border-radius: 8px; }
-    .info-box span:first-child { display: block; font-size: 10px; color: #64748B; text-transform: uppercase; }
-    .info-box span:last-child { font-size: 13px; font-weight: 700; color: #FFFFFF; }
-
-    /* Action Button */
-    .hero-btn { margin-top: 20px; width: 100%; padding: 16px; background: #FFFFFF; color: #000000; border: none; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .hero-note { font-size: 12px; color: #71717A; margin-top: 10px; }
-
-        /* Cards & Toggles */
-    .card-list { background: #141419; border: 1px solid #27272A; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-    .card-row { display: flex; justify-content: space-between; align-items: center; }
-    .card-title { font-size: 14px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px; }
-    .card-desc { font-size: 11px; color: #71717A; }
-
-    /* Toggle Switch */
-    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #27272A; transition: .3s; border-radius: 26px; }
-    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
-    input:checked + .slider { background-color: #6366F1; }
-    input:checked + .slider:before { transform: translateX(22px); }
-
-    /* Bottom Nav */
-    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: #0B0B0E; border-top: 1px solid #27272A; display: flex; align-items: center; justify-content: space-around; z-index: 100; }
-    .nav-btn { border: none; background: none; color: #71717A; font-size: 11px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .nav-btn.active { color: #FFFFFF; }
-    .nav-icon { font-size: 18px; }
-    .danger-btn { width: 100%; padding: 12px; background: #EF4444; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZENX-style License Panel</title>
+<style>
+:root{--bg:#09090d;--panel:#13131b;--panel2:#191923;--red:#ef3340;--text:#f5f5f7;--muted:#9696a5;--line:#292936}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#351018 0,transparent 34%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{font-weight:900;letter-spacing:2px;font-size:23px}.brand span{color:var(--red)}.tag{color:var(--muted);font-size:12px}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.stat,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:5px}
+.card h2{font-size:18px;margin:0 0 15px}.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select,input{width:100%;background:#0c0c12;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font:inherit}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--red);color:white;font-weight:750;font:inherit;cursor:pointer}button:hover{filter:brightness(1.12)}button.secondary{background:#292936}button.danger{background:#4a2027;color:#ffb5ba}
+.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin:18px 0 12px}.toolbar input{max-width:300px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:600px;background:var(--panel)}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);font-weight:600}td code{color:#ff9da4;font-size:13px}.status{font-size:12px;border-radius:20px;padding:5px 9px;background:#163326;color:#8de0ad}.empty{text-align:center;color:var(--muted);padding:28px}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}.actions{display:flex;gap:7px}.actions button{padding:7px 10px;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{max-width:none}}
+</style>
 </head>
 <body>
-
-  <!-- Gate Screen -->
-  <div id="gate-screen" class="gate-screen">
-    <div class="card">
-      <header>
-        <div class="brand">HDSHOP</div>
-        <p>กรุณายืนยันคีย์เพื่อเข้าสู่ระบบ</p>
-      </header>
-
-      <div class="form-group">
-        <label for="keyInput">License Key</label>
-        <input id="keyInput" type="text" placeholder="ระบุคีย์ของคุณ..." autocomplete="off" />
-      </div>
-
-      <button id="verifyBtn" type="button">ตรวจสอบสิทธิ์</button>
-      <div id="msg" class="message"></div>
+<div class="wrap">
+  <header class="top"><div class="brand">ZENX<span>STORE</span></div><div class="tag">LICENSE MANAGEMENT • LOCAL PANEL</div></header>
+  <h1>แผงจัดการ License Key</h1>
+  <p class="sub">สร้างคีย์และจัดการรายการสำหรับแอปหรือบริการของคุณ</p>
+  <section class="grid">
+    <div class="stat"><small>คีย์ทั้งหมด</small><strong id="total">0</strong></div>
+    <div class="stat"><small>คีย์ใช้งานได้</small><strong id="active">0</strong></div>
+    <div class="stat"><small>คีย์หมดอายุ</small><strong id="expired">0</strong></div>
+  </section>
+  <section class="card">
+    <h2>สร้างคีย์ใหม่</h2>
+    <div class="controls">
+      <div><label for="amount">จำนวนคีย์</label><input id="amount" type="number" min="1" max="10000" value="1"></div>
+      <div><label for="duration">อายุคีย์</label><select id="duration"><option value="1">1 วัน</option><option value="7">7 วัน</option><option value="30" selected>30 วัน</option><option value="90">90 วัน</option><option value="365">365 วัน</option><option value="0">ไม่หมดอายุ</option></select></div>
+      <button id="generate">＋ สร้างคีย์</button>
     </div>
-  </div>
-
-  <!-- Main App Screen (Hidden until verified) -->
-  <div id="app-screen" class="app-screen">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="brand-logo">HDSHOP</div>
-      <div style="display: flex; gap: 6px;">
-        <button class="lang-btn active" onclick="setLang('th')">TH</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
-      </div>
-    </header>
-
-    <!-- Status Bar -->
-    <div class="status-bar">
-      <div class="status-item">
-        <div class="status-label">Proxy</div>
-        <div class="status-value online">ONLINE</div>
-      </div>
-      <div class="status-item">
-        <div class="status-label">Node</div>
-        <div class="status-value">AUTO</div>
-      </div>
-      <div class="status-item">
-        <div class="status-label">Lock</div>
-        <div class="status-value">1.0.0</div>
-      </div>
-    </div>
-
-    <!-- Tab 1: Home (หน้าแรก) -->
-    <div id="tab-home" class="content-section active">
-      <div class="hero">
-        <div class="hero-circle">HD</div>
-        <div class="client-status">ACTIVE</div>
-        <div class="info-grid">
-          <div class="info-box">
-            <span>HARDWARE ID</span>
-            <span>82C6B1995F477523</span>
-          </div>
-          <div class="info-box">
-            <span>DEVICE</span>
-            <span>ANDROID</span>
-          </div>
-        </div>
-        <button class="hero-btn" onclick="openHapp()">
-          <span>↗ เพิ่มไปยัง HAPP</span>
-        </button>
-        <div class="hero-note" id="heroNote">รองรับ Free Fire ธรรมดา & FF MAX (Auto-Detect)</div>
-      </div>
-    </div>
-
-    <!-- Tab 2: Features (ฟีเจอร์) -->
-    <div id="tab-features" class="content-section">
-      <h3 style="margin-bottom: 16px; font-size: 15px;">ระบบปรับแต่งฟีเจอร์</h3>
-
-      <div class="card-list">
-        <div class="card-row">
-          <div>
-            <div class="card-title">ล็อคเป้าหมาย (AimPoint)</div>
-            <div class="card-desc">ล็อคตำแหน่งหัวหรือตัวละครอัตโนมัติ</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <div class="card-list">
-        <div class="card-row">
-          <div>
-            <div class="card-title">ตรวจจับศัตรู (ESP Marker)</div>
-            <div class="card-desc">แสดงตำแหน่งศัตรูผ่านไอคอน</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <div class="card-list">
-        <div class="card-row">
-          <div>
-            <div class="card-title">โหมดสโคปล็อค (Scope Lock)</div>
-            <div class="card-desc">ล็อคเป้าทันทีเมื่อเปิดสโคป</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox">
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab 3: Manage (จัดการ) -->
-    <div id="tab-manage" class="content-section">
-      <h3 style="margin-bottom: 16px; font-size: 15px;">ตั้งค่าบัญชีและระบบ</h3>
-      <div class="card-list">
-        <div style="font-size: 13px; color: #71717A; margin-bottom: 8px;">สถานะการใช้งาน</div>
-        <div style="font-size: 16px; font-weight: 700; color: #FFFFFF;">VIP สมาชิกถาวร</div>
-        <div style="margin-top: 16px;">
-          <button class="danger-btn" onclick="logout()">ออกจากระบบ (Sign Out)</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Navigation -->
-    <div class="nav-bar">
-      <button class="nav-btn active" onclick="switchTab(this, 'home')">
-        <span class="nav-icon">👤</span>
-        <span class="nav-text" data-th="หน้าแรก" data-en="Home">หน้าแรก</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab(this, 'features')">
-        <span class="nav-icon">⚙️</span>
-        <span class="nav-text" data-th="ฟีเจอร์" data-en="Features">ฟีเจอร์</span>
-      </button>
-      <button class="nav-btn" onclick="switchTab(this, 'manage')">
-        <span class="nav-icon">🛡️</span>
-        <span class="nav-text" data-th="จัดการ" data-en="Manage">จัดการ</span>
-      </button>
-    </div>
-  </div>
-
-  <script>
-    // รายชื่อคีย์ที่อนุญาต
-    const ALLOWED_KEYS = {
-      'MD-VIP-2026': true,
-      'HD-GOLD-777': true
-    };
-
-    const GATE_SCREEN = document.getElementById('gate-screen');
-    const APP_SCREEN = document.getElementById('app-screen');
-    const keyInput = document.getElementById('keyInput');
-    const verifyBtn = document.getElementById('verifyBtn');
-    const msg = document.getElementById('msg');
-
-    // ตรวจสอบสถานะการตรวจสอบสิทธิ์ทันทีที่โหลด
-    if (sessionStorage.getItem('hdshop_verified') === 'true') {
-      showApp();
-    }
-
-    function showApp() {
-      GATE_SCREEN.style.display = 'none';
-      APP_SCREEN.classList.add('active');
-    }
-
-    function executeVerify() {
-      const key = keyInput.value.trim().toUpperCase();
-
-      if (!ALLOWED_KEYS[key]) {
-        msg.className = 'message error';
-        msg.textContent = 'คีย์ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง';
-        return;
-      }
-
-      msg.className = 'message success';
-      msg.textContent = 'ยืนยันสำเร็จ กำลังเข้าสู่ระบบ...';
-
-      sessionStorage.setItem('hdshop_verified', 'true');
-
-      setTimeout(() => {
-        showApp();
-      }, 500);
-    }
-
-    verifyBtn.addEventListener('click', executeVerify);
-    keyInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') executeVerify();
-    });
-
-    // ระบบสลับแท็บ
-    function switchTab(btn, tabName) {
-      document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-
-      document.getElementById('tab-' + tabName).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    // ระบบสลับภาษา
-    function setLang(lang) {
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-
-      document.querySelectorAll('.nav-text').forEach(el => {
-        el.textContent = el.getAttribute('data-' + lang);
-      });
-
-      const note = document.getElementById('heroNote');
-      if (lang === 'en') {
-        note.textContent = 'Supports Free Fire Regular & FF MAX (Auto-Detect)';
-      } else {
-        note.textContent = 'รองรับ Free Fire ธรรมดา & FF MAX (Auto-Detect)';
-      }
-    }
-
-    // ระบบปุ่มเชื่อมต่อ
-    function openHapp() {
-      alert('ระบบเชื่อมต่อ HAPP กำลังเปิดตัวช่วยเชื่อมต่อกับเกมของคุณ...');
-    }
-
-    function logout() {
-      sessionStorage.removeItem('hdshop_verified');
-      window.location.reload();
-    }
-  </script>
+    <p class="note">สร้างได้หลายคีย์ต่อครั้ง โดยจำกัด 10,000 คีย์ต่อการกดหนึ่งครั้งเพื่อป้องกันหน้าเว็บค้าง</p>
+  </section>
+  <div class="toolbar"><h2 style="margin:0;font-size:18px">รายการคีย์</h2><input id="search" placeholder="ค้นหาคีย์..."></div>
+  <div class="tablewrap"><table><thead><tr><th>LICENSE KEY</th><th>วันหมดอายุ</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty">ยังไม่มีคีย์ กด “สร้างคีย์” เพื่อเริ่มต้น</div></div>
+  <p class="note">หมายเหตุ: เวอร์ชันนี้เป็นแผงตัวอย่างที่เก็บข้อมูลในเบราว์เซอร์เครื่องนี้เท่านั้น การสร้างคีย์ไม่จำกัดจำนวนในระบบจริงต้องมี Backend และฐานข้อมูล พร้อมตรวจสอบคีย์ฝั่งเซิร์ฟเวอร์ ห้ามใช้คีย์ฝั่งหน้าเว็บเป็นระบบรักษาความปลอดภัยสำหรับแอปที่เผยแพร่จริง</p>
+</div>
+<script>
+const STORE='zenx_license_panel_v1';
+let keys=JSON.parse(localStorage.getItem(STORE)||'[]');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(STORE,JSON.stringify(keys));render()}
+function makeKey(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const part=()=>Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>chars[b%chars.length]).join('');return `ZENX-${part()}-${part()}-${part()}`}
+function expired(k){return k.expires!==null && Date.now()>k.expires}
+function date(v){return v===null?'ไม่หมดอายุ':new Date(v).toLocaleDateString('th-TH',{year:'numeric',month:'short',day:'numeric'})}
+function render(){
+ const active=keys.filter(k=>!expired(k)).length;
+ $('total').textContent=keys.length.toLocaleString('th-TH');$('active').textContent=active.toLocaleString('th-TH');$('expired').textContent=(keys.length-active).toLocaleString('th-TH');
+ const q=$('search').value.trim().toLowerCase();const list=keys.filter(k=>k.value.toLowerCase().includes(q));
+ $('rows').innerHTML=list.map(k=>`<tr><td><code>${k.value}</code></td><td>${date(k.expires)}</td><td><span class="status" style="${expired(k)?'background:#3b2024;color:#ffadb3':''}">${expired(k)?'หมดอายุ':'ใช้งานได้'}</span></td><td><div class="actions"><button class="secondary" data-copy="${k.id}">คัดลอก</button><button class="danger" data-del="${k.id}">ลบ</button></div></td></tr>`).join('');
+ $('empty').style.display=list.length?'none':'block';
+}
+$('generate').addEventListener('click',()=>{const n=Number($('amount').value);if(!Number.isInteger(n)||n<1||n>10000){alert('ใส่จำนวนตั้งแต่ 1 ถึง 10,000');return}const days=Number($('duration').value);const expires=days===0?null:Date.now()+days*86400000;const existing=new Set(keys.map(k=>k.value));for(let i=0;i<n;i++){let value;do{value=makeKey()}while(existing.has(value));existing.add(value);keys.unshift({id:crypto.randomUUID(),value,expires})}save()});
+$('search').addEventListener('input',render);
+$('rows').addEventListener('click',async e=>{const c=e.target.closest('[data-copy]');const d=e.target.closest('[data-del]');if(c){const k=keys.find(x=>x.id===c.dataset.copy);if(k){try{await navigator.clipboard.writeText(k.value);c.textContent='คัดลอกแล้ว';setTimeout(()=>c.textContent='คัดลอก',1000)}catch{prompt('คัดลอกคีย์นี้',k.value)}}}if(d){keys=keys.filter(x=>x.id!==d.dataset.del);save()}});
+render();
+</script>
 </body>
 </html>
