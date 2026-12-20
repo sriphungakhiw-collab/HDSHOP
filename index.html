@@ -7,7 +7,7 @@
     <meta name="theme-color" id="metaThemeColor" content="#060608">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Sign in — ZENX</title>
+    <title>Sign in — ZENKU</title>
     <link rel="icon" type="image/png" href="/assets/favicon.png?v=4.0">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,218 @@
     </script>
     <link rel="stylesheet" href="/assets/styles.css?v=8.3">
     <link rel="stylesheet" href="/assets/ob49_upgrade.css?v=6.5">
+    <style>
+        /* ZENKU UI Polish — Full Layer (Visual-only, keeps all IDs & logic intact) */
+        .user-portal-body {
+            --ui-bg: #060608;
+            --ui-card: rgba(16, 17, 21, 0.8);
+            --ui-card-hover: rgba(24, 25, 31, 0.92);
+            --ui-line: rgba(255, 255, 255, 0.085);
+            --ui-line-hi: rgba(255, 255, 255, 0.18);
+            --ui-ink: #f5f5f7;
+            --ui-ink-dim: #9c9ca6;
+            background:
+                radial-gradient(920px 440px at 50% -8%, rgba(255, 255, 255, 0.07), transparent 65%),
+                radial-gradient(520px 320px at 88% 92%, rgba(16, 185, 129, 0.045), transparent 60%),
+                #060608;
+            color: var(--ui-ink);
+            font-family: "Inter", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .app-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 99px;
+        }
+
+        .kv-app-scroll {
+            padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .kv-card,
+        .kv-feat-card,
+        .kv-manage-card,
+        .kv-manage-row-card,
+        .skin-split-card,
+        .kv-sheet-box,
+        .proto-switcher-card,
+        .info-banner {
+            background: var(--ui-card);
+            border-color: var(--ui-line);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .kv-card {
+            border-radius: 26px;
+        }
+
+        .kv-feat-card,
+        .kv-manage-row-card {
+            border-radius: 18px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+        }
+
+        .kv-feat-card:hover,
+        .kv-manage-row-card:hover {
+            background: var(--ui-card-hover);
+            border-color: var(--ui-line-hi);
+        }
+
+        .kv-app-header {
+            background: rgba(6, 6, 8, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--ui-line);
+        }
+
+        .kv-lang-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--ui-line);
+            border-radius: 12px;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .kv-lang-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--ui-line-hi);
+        }
+
+        .kv-logo {
+            filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.16));
+            transition: transform 0.25s ease;
+        }
+
+        .kv-logo:hover {
+            transform: scale(1.03);
+        }
+
+        .kv-feat-desc,
+        .kv-sheet-box-sub,
+        .kv-footer-note,
+        .kv-step-desc {
+            color: var(--ui-ink-dim);
+            line-height: 1.55;
+        }
+
+        .kv-chip,
+        .hb-preset-chip,
+        .skin-cat-tab,
+        .t-chip {
+            border-radius: 999px;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .kv-chip.is-selected,
+        .skin-cat-tab.is-active {
+            box-shadow: 0 4px 14px rgba(255, 255, 255, 0.12);
+        }
+
+        .kv-unlock-btn,
+        .kv-happ-cta {
+            background: linear-gradient(180deg, #ffffff 0%, #dcdce2 100%);
+            color: #09090b;
+            border: none;
+            font-weight: 700;
+            box-shadow: 0 10px 26px rgba(255, 255, 255, 0.14);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .kv-unlock-btn {
+            border-radius: 14px;
+        }
+
+        .kv-happ-cta {
+            border-radius: 999px;
+        }
+
+        .kv-unlock-btn:active,
+        .kv-happ-cta:active {
+            transform: scale(0.98);
+        }
+
+        .kv-input-frame,
+        .kv-sheet-input,
+        .identity-input,
+        .hb-text-input,
+        .t-input-box {
+            border-radius: 12px;
+            border-color: var(--ui-line);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .kv-input-frame:focus-within,
+        .kv-sheet-input:focus,
+        .identity-input:focus,
+        .hb-text-input:focus {
+            border-color: rgba(255, 255, 255, 0.32);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+        }
+
+        .apex-pill {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid var(--ui-line);
+            border-radius: 999px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .kv-switch-track {
+            transition: background-color 0.22s ease, border-color 0.22s ease;
+        }
+
+        .kv-switch input:checked + .kv-switch-track {
+            background: #f4f4f6;
+            border-color: #f4f4f6;
+        }
+
+        .kv-switch input:checked + .kv-switch-track .kv-switch-knob {
+            background: #09090b;
+        }
+
+        .kv-dock {
+            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            background: rgba(12, 13, 16, 0.86);
+            border: 1px solid var(--ui-line-hi);
+            border-radius: 999px;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .kv-dock-btn {
+            border-radius: 999px;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .kv-dock-btn.is-active {
+            background: rgba(255, 255, 255, 0.11);
+        }
+
+        .kv-sheet-backdrop,
+        .skin-drawer-backdrop {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .kv-sheet-panel,
+        .skin-drawer-panel {
+            background: #0d0d11;
+            border: 1px solid var(--ui-line-hi);
+            border-radius: 26px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82);
+        }
+
+        .kv-slider {
+            accent-color: #f4f4f6;
+        }
+    </style>
 </head>
 
 <body class="user-portal-body">
@@ -38,16 +250,16 @@
         </div>
 
         <main class="kv-stage">
-            <section class="kv-card" aria-label="ZENX Access Login">
+            <section class="kv-card" aria-label="ZENKU Access Login">
                 <div class="kv-logo-wrap">
-                    <img class="kv-logo" src="/assets/zenx-logo.png?v=4.0" alt="ZENX" width="84" height="84">
+                    <img class="kv-logo" src="/assets/zenx-logo.png?v=4.0" alt="ZENKU" width="84" height="84">
                 </div>
 
                 <form id="loginForm" class="kv-form" autocomplete="off" novalidate>
                     <label class="kv-label" for="licenseKeyInput" data-i18n="accessKeyLabel">ACCESS KEY</label>
 
                     <div class="kv-input-frame">
-                        <input id="licenseKeyInput" class="kv-input mono" type="text" name="license_key" placeholder="ZENX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
+                        <input id="licenseKeyInput" class="kv-input mono" type="text" name="license_key" placeholder="ZENKU-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
                     </div>
 
                     <button type="submit" id="loginSubmitBtn" class="kv-unlock-btn">
@@ -64,7 +276,7 @@
         </main>
     </div>
 
-    <!-- ==================== USER DASHBOARD (ZENX CONTROL PANEL) ==================== -->
+    <!-- ==================== USER DASHBOARD (ZENKU CONTROL PANEL) ==================== -->
     <div id="dashboardView" class="app-shell kv-app-shell hidden" data-active-tab="home">
 
         <!-- Live Admin Top Announcement / Maintenance Banner -->
@@ -122,7 +334,7 @@
 
                 <div class="kv-home-stage">
                     <div class="kv-home-emblem">
-                        <img class="kv-home-logo" src="/assets/zenx-logo.png?v=4.0" alt="ZENX" width="160" height="160">
+                        <img class="kv-home-logo" src="/assets/zenx-logo.png?v=4.0" alt="ZENKU" width="160" height="160">
                     </div>
 
                     <div class="kv-home-meta" aria-label="Device and subscription status">
@@ -678,18 +890,18 @@
                                 <span class="hb-corner-tr" aria-hidden="true"></span>
                                 <span class="hb-corner-bl" aria-hidden="true"></span>
                                 <span class="hb-corner-br" aria-hidden="true"></span>
-                                <span class="hb-preview-text"><span id="hudBannerPrev1" style="color:#FF2222">ZENX</span><span id="hudBannerPrev2" style="color:#FFFFFF">STORE</span></span>
+                                <span class="hb-preview-text"><span id="hudBannerPrev1" style="color:#FF2222">ZENKU</span><span id="hudBannerPrev2" style="color:#FFFFFF">STORE</span></span>
                             </div>
                         </div>
 
                         <div class="kv-lock-zone">
                             <div class="kv-lock-content">
-                                <div class="hb-presets" role="group" aria-label="ZENX Quick Presets">
+                                <div class="hb-presets" role="group" aria-label="ZENKU Quick Presets">
                                     <span class="hb-presets-label">เทมเพลตด่วน</span>
-                                    <button type="button" class="hb-preset-chip is-active" data-hb-preset="zenx_store" data-p-t1="ZENX" data-p-t2="STORE" data-p-c1="#FF2222" data-p-c2="#FFFFFF">ZENX STORE</button>
-                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_vip" data-p-t1="ZENX" data-p-t2="VIP" data-p-c1="#FFD700" data-p-c2="#FFFFFF">ZENX VIP</button>
-                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_pro" data-p-t1="ZENX" data-p-t2="PRO" data-p-c1="#00E5FF" data-p-c2="#FFFFFF">ZENX PRO</button>
-                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_th" data-p-t1="ZENX" data-p-t2="TH" data-p-c1="#FFFFFF" data-p-c2="#FF2222">ZENX TH</button>
+                                    <button type="button" class="hb-preset-chip is-active" data-hb-preset="zenx_store" data-p-t1="ZENKU" data-p-t2="STORE" data-p-c1="#FF2222" data-p-c2="#FFFFFF">ZENKU STORE</button>
+                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_vip" data-p-t1="ZENKU" data-p-t2="VIP" data-p-c1="#FFD700" data-p-c2="#FFFFFF">ZENKU VIP</button>
+                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_pro" data-p-t1="ZENKU" data-p-t2="PRO" data-p-c1="#00E5FF" data-p-c2="#FFFFFF">ZENKU PRO</button>
+                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_th" data-p-t1="ZENKU" data-p-t2="TH" data-p-c1="#FFFFFF" data-p-c2="#FF2222">ZENKU TH</button>
                                 </div>
 
                                 <div class="hb-composer-grid">
@@ -699,7 +911,7 @@
                                             <span id="hudBannerCount1" class="hb-char-count mono">0/64</span>
                                         </div>
                                         <div class="hb-input-shell">
-                                            <input type="text" id="hudBannerText1" class="hb-text-input" maxlength="64" placeholder="เช่น ZENX หรือ ข้อความไทย" autocomplete="off">
+                                            <input type="text" id="hudBannerText1" class="hb-text-input" maxlength="64" placeholder="เช่น ZENKU หรือ ข้อความไทย" autocomplete="off">
                                             <label class="hb-color-trigger" title="เลือกสีส่วนที่ 1">
                         <span class="hb-color-dot" id="hudBannerDot1" style="background:#FF2222"></span>
                         <span class="hb-color-hex mono" id="hudBannerHex1">#FF2222</span>
@@ -1137,7 +1349,7 @@
                 <div class="kv-log-entry">
                     <div class="kv-log-ver mono">OB56 v2.1 · LATEST</div>
                     <ul class="kv-log-list" data-i18n="changelogV21List">
-                        <li>ปรับโฉมหน้าล็อกอิน, หน้าแรก, หน้าฟีเจอร์ และหน้าจัดการเป็นธีม Minimal Vault โทนดำ Obsidian &amp; เงิน Platinum ตามโลโก้ ZENX</li>
+                        <li>ปรับโฉมหน้าล็อกอิน, หน้าแรก, หน้าฟีเจอร์ และหน้าจัดการเป็นธีม Minimal Vault โทนดำ Obsidian &amp; เงิน Platinum ตามโลโก้ ZENKU</li>
                         <li>รวม Aim Lag (when firing / when scoping) และ Marker Type (Moco / Koda) ไว้ในการ์ดเดียวพร้อมสไลเดอร์ปรับระยะและดีเลย์สด</li>
                         <li>รองรับสลับภาษา TH ↔ EN ทั้งระบบผ่านปุ่มมุมขวาบน และแสดง HWID + เวลานับถอยหลังสด</li>
                     </ul>
@@ -1183,7 +1395,7 @@
                     <div class="kv-step-card">
                         <div class="kv-step-num mono">02</div>
                         <div class="kv-step-copy">
-                            <div class="kv-step-title" data-i18n="step2Title">นำเข้าโปรไฟล์ ZENX</div>
+                            <div class="kv-step-title" data-i18n="step2Title">นำเข้าโปรไฟล์ ZENKU</div>
                             <p class="kv-step-desc" data-i18n="step2Desc">กดปุ่มเพิ่มไปยัง HAPP ที่หน้าแรก หรือคัดลอกลิงก์ซับไปวางในแอป Happ เพื่อเพิ่มโหนดอัตโนมัติ</p>
                             <button type="button" id="licenseImportHappBtn" class="kv-sheet-btn kv-sheet-btn-primary" data-i18n="addToHappCta">เพิ่มไปยัง HAPP</button>
                         </div>
@@ -1193,7 +1405,7 @@
                         <div class="kv-step-num mono">03</div>
                         <div class="kv-step-copy">
                             <div class="kv-step-title" data-i18n="step3Title">เปิดฟีเจอร์แล้วเข้าเกม</div>
-                            <p class="kv-step-desc" data-i18n="step3Desc">เลือกเปิดฟีเจอร์ที่ต้องการในแท็บฟีเจอร์ เชื่อมต่อโปรไฟล์ ZENX ใน Happ แล้วเข้าเล่นเกมได้ทันที</p>
+                            <p class="kv-step-desc" data-i18n="step3Desc">เลือกเปิดฟีเจอร์ที่ต้องการในแท็บฟีเจอร์ เชื่อมต่อโปรไฟล์ ZENKU ใน Happ แล้วเข้าเล่นเกมได้ทันที</p>
                         </div>
                     </div>
                 </div>
@@ -1201,7 +1413,7 @@
                 <!-- Sub-Pane 2: Server Nodes, Ping, Copy Links & Split-Tunnel -->
                 <div class="kv-guide-pane" data-guide-pane="server">
                     <div class="kv-sheet-bar">
-                        <span class="kv-slider-label" data-i18n="regionNodesBar">SERVER · AUTO BALANCE (ZENX)</span>
+                        <span class="kv-slider-label" data-i18n="regionNodesBar">SERVER · AUTO BALANCE (ZENKU)</span>
                         <span id="licenseNodeSummary" class="kv-slider-label mono">AUTO · ONLINE</span>
                     </div>
 
